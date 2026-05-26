@@ -1,0 +1,26 @@
+app:
+  mode: events
+
+frigate:
+  server: frigate:5000
+  webapi:
+    enabled: true
+    interval: 2
+  mqtt:
+    enabled: false
+
+alerts:
+  general:
+    title: Barnscam
+  labels:
+    allow:
+      - person
+      - car
+      - bicycle
+      - cat
+      - dog
+      - horse
+  telegram:
+    enabled: true
+    chatid: REPLACE_ME_CHAT_ID
+    token: REPLACE_ME_BOT_TOKEN

@@ -1,0 +1,128 @@
+mqtt:
+  enabled: false
+
+go2rtc:
+  streams:
+    barns:
+      - exec:rpicam-vid -n -t 0 --codec h264 --inline --width 1280 --height 720 --framerate 15 -o -
+
+detectors:
+  hailo8:
+    type: hailo8l
+    device: PCIe
+
+ffmpeg:
+  hwaccel_args: preset-rpi-64-h264
+  retry_interval: 10
+
+auth:
+  enabled: false
+
+birdseye:
+  enabled: true
+  mode: continuous
+  width: 1280
+  height: 720
+  quality: 8
+
+notifications:
+  enabled: false
+
+audio:
+  enabled: false
+
+semantic_search:
+  enabled: false
+
+face_recognition:
+  enabled: false
+
+lpr:
+  enabled: false
+
+classification:
+  bird:
+    enabled: false
+
+logger:
+  default: info
+
+telemetry:
+  stats:
+    amd_gpu_stats: false
+    intel_gpu_stats: false
+    network_bandwidth: false
+  version_check: true
+
+ui:
+  time_format: 24hour
+  date_style: short
+  time_style: medium
+  unit_system: metric
+
+cameras:
+  barns:
+    enabled: true
+    type: generic
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/barns
+          input_args: preset-rtsp-restream
+          roles:
+            - detect
+            - record
+    detect:
+      enabled: true
+      width: 1280
+      height: 720
+      fps: 5
+      annotation_offset: 0
+    motion:
+      enabled: true
+      improve_contrast: false
+      threshold: 30
+      contour_area: 10
+      frame_height: 100
+    objects:
+      track:
+        - person
+        - car
+        - bicycle
+        - cat
+        - dog
+        - horse
+    record:
+      enabled: true
+      retain:
+        days: 8
+        mode: motion
+    snapshots:
+      enabled: true
+      bounding_box: true
+      clean_copy: false
+      timestamp: false
+      crop: false
+      quality: 70
+    mqtt:
+      enabled: false
+    ui:
+      order: 0
+      dashboard: true
+    birdseye:
+      order: 0
+
+record:
+  enabled: true
+  retain:
+    days: 8
+    mode: motion
+
+snapshots:
+  enabled: true
+  bounding_box: true
+  clean_copy: false
+  timestamp: false
+  crop: false
+  quality: 70
+  retain:
+    default: 8
